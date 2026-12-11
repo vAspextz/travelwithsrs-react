@@ -63,22 +63,6 @@ export default function Resort() {
 
       <section className="section section-tight">
         <div className="container prose">
-          <p className="lead">
-            <strong>NOTE</strong>: U.S. citizens must present a <strong>valid passport book</strong> for this
-            trip. Allow up to eight weeks to obtain a new or renewed passport.{" "}
-            <strong>
-              <em>
-                Your passport MUST have at least six (6) months validity from the date you will be returning to
-                the United States.
-              </em>
-            </strong>{" "}
-            Please refer to The U.S. Department of State website for additional information on obtaining a
-            passport{" "}
-            <a href="https://travel.state.gov" target="_blank" rel="noreferrer">
-              www.travel.state.gov
-            </a>
-            .
-          </p>
           <h2 className="covid-title">Notice on COVID-19</h2>
           <div className="fine-print">
             <p>
