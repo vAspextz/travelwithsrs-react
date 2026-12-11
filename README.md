@@ -1,117 +1,84 @@
 # travelwithsrs.com rebuild
 
-A React + Vite rebuild of the SRS East customer-incentive trip site. It follows the last clean Internet Archive capture of [travelwithsrs.com](https://www.travelwithsrs.com/). There is no Joomla or YOOtheme runtime. Nothing was copied from the live site.
+React + Vite recreation of the current SRS East trip site. There is no Joomla or YOOtheme runtime, and no UIKit JavaScript.
 
 ## Run
 
 ```bash
 npm install
 npm run dev
-```
-
-Production build:
-
-```bash
 npm run build
-npm run preview
 ```
 
-`npm run dev` serves the app with Vite. `npm run build` writes a static bundle to `dist/`.
+`npm run dev` starts the Vite dev server. `npm run build` writes `dist/`. Serve that folder from the site root `/` with SPA fallback so routes such as `/faq` load `index.html`.
 
-## Wayback snapshots
+## Source
 
-Primary source, and the last clean homepage capture:
+Live site `https://www.travelwithsrs.com/`, fetched on **11 December 2026** with a normal desktop Chrome user agent. No admin area was used.
 
-- **2025-03-20 19:36:18 UTC** (`20250320193618`)
-- URL: `https://www.travelwithsrs.com/`
-- Digest: `2W4F4NEXNKIJFWZOKIOX5FYCENFIU7PQ`
-- Fetched with the identity flag, no Wayback toolbar: `https://web.archive.org/web/20250320193618id_/https://www.travelwithsrs.com/`
+Each HTML response was treated as untrusted. Scripts, iframes, embeds, tracking, meta refresh, and cloaking snippets were not copied. Joomla email-cloak scripts were not included; the addresses they reveal to visitors (`SRS@thegragroup.com`, `groupair.gra@altour.com`, `info@MayakobaGolf.com`) are plain mailto links.
 
-That HTML is byte-for-byte the same page as the **2025-02-06 18:18:53 UTC** capture (`20250206181853`, same digest).
+The 2025 Wayback Costa Rica trip (Guanacaste, February 10–15, 2025, trip-grid PDF, green “Register Here” button) is not this site and is not in the app.
 
-Earlier clean captures of the same URL, used only to date the hack and to see when the menu and registration link changed:
+## Compromised page
 
-| Timestamp | Digest | What it is |
+| Page | What was on the live response | Handling |
 | --- | --- | --- |
-| 2024-09-18 14:20:49 UTC (`20240918142049`) | `WOGFKDPA3J23MVABNXGSQDCTVGVCGQGN` | Clean. Shorter menu (no Resort submenu, no Passport). “Register Here\*” had no `href`. |
-| 2024-11-25 06:42:23 UTC (`20241125064223`) | `3GN5ZUDBKJM76P25A7MTVR6XQRTVMD3U` | Clean. Full menu. “Register Here\*” points at the Microsoft Form. |
-| 2025-02-06 18:18:53 UTC (`20250206181853`) | `2W4F4NEXNKIJFWZOKIOX5FYCENFIU7PQ` | Clean. Same document as 2025-03-20. |
-| 2025-03-20 19:36:18 UTC (`20250320193618`) | `2W4F4NEXNKIJFWZOKIOX5FYCENFIU7PQ` | Last clean HTML capture. This rebuild. |
+| `/resort` | Injected spam page titled “TUKULTOTO…”, hidden blocks, and links to unrelated domains (gambling and Samsung-clone hosts). No Japanese text; the injection is Indonesian gambling spam plus a cloaked storefront. | No live content was used. Wayback has no capture of this URL. The route renders the site header and footer with a “Content pending” notice. |
 
-CDX query used for the homepage:
+These Resort children were checked and did not contain spam, hidden blocks, or unrelated links. Their visible copy and photos are included:
 
-`https://web.archive.org/cdx/search/cdx?url=www.travelwithsrs.com/&output=json&fl=timestamp,original,statuscode,mimetype,digest`
-
-Host-wide listing:
-
-`https://web.archive.org/cdx/search/cdx?url=www.travelwithsrs.com/&matchType=prefix&output=json&fl=timestamp,original,statuscode,mimetype,digest&collapse=urlkey`
-
-## When the hack appears to have started
-
-The Internet Archive does **not** contain a spam capture, so the hack cannot be pinned to a day inside the archive.
-
-Evidence:
-
-- Every homepage HTML capture from 2024-09-18 through 2025-03-20 is the English SRS East Guanacaste trip page. None of them contain Japanese text, casino or pharma keywords, `display:none` blocks, `eval(`, `atob(`, base64 payloads, or a meta refresh.
-- The only 200-status HTML URL in the CDX index for this host is the homepage. `robots.txt` appears only as redirects. Subpages, CSS, images, and the trip-grid PDF were never archived.
-- The newest CDX row for the homepage is **2025-07-14 13:40:17 UTC** (`20250714134017`). It is an HTTP 301 of `http://travelwithsrs.com/` with no HTML body.
-- There is no 2026 capture in the CDX results.
-
-The hack therefore began **after 2025-03-20 19:36:18 UTC**. Wayback never saved the defaced pages, so there is no earlier spam timestamp to quote. This rebuild does not request the live host.
+- `/resort/restaurants`
+- `/resort/bar-lounges`
+- `/resort/spa`
+- `/resort/golff`
 
 ## Pages
 
-Routes match the menu in the 2025-03-20 homepage.
+| Route | Menu label |
+| --- | --- |
+| `/` | Home |
+| `/resort` | Resort (pending; live page compromised) |
+| `/resort/restaurants` | Restaurants |
+| `/resort/bar-lounges` | Bars and Lounges |
+| `/resort/spa` | SPA |
+| `/resort/golff` | GOLF (original path keeps the doubled f) |
+| `/playa-del-carmen` | Around |
+| `/optional-tours` | Excursion |
+| `/faq` | FAQ |
+| `/passport` | Passport Requirements |
+| `/passport/add-info` | Additional Information |
+| any other path | 404 |
 
-| Route | Menu label | Body recovered? |
-| --- | --- | --- |
-| `/` | Home | Yes, from the snapshot |
-| `/resort` | Resort | No. URL was never archived |
-| `/resort/restaurants` | Restaurants | No |
-| `/resort/bar-lounges` | Bars and Lounges | No |
-| `/resort/spa` | SPA | No |
-| `/resort/golff` | GOLF | No. Original path keeps the doubled `f` |
-| `/playa-del-carmen` | Around | No. Menu label is Around; path is the original slug |
-| `/excursion-day-tours` | Excursion Day Options | No. Homepage told guests to read it before registering |
-| `/optional-tours` | Optional Tours | No |
-| `/faq` | FAQ | No |
-| `/passport` | Passport Requirements | No. The footer passport note is on every page |
-| `/passport/add-info` | Additional Information | No |
-| `/trip-grid` | View Trip Grid | Stand-in. The PDF was not archived |
-| any other path | 404 | Not a page on the original site |
+## Late Registration
 
-Unrecovered routes still use the original header, menu, passport note, COVID notice, and footer. The article area says the body was not in the archive. It does not invent resort, tour, or FAQ copy.
+The homepage button **Late Registration** opens:
+
+https://forms.cloud.microsoft.com/Pages/ResponsePage.aspx?id=1l-o1AGpUUS-aeumu6GqzEe3amSUlO1Euqwn_IZ_i8lURDVCTUlHRFE4NTVSVFZOQjBRQ1FDOTRXWS4u
 
 ## External links kept
 
-These were ordinary links in the clean homepage, not injected markup.
+- Late Registration — Microsoft Form above
+- Have a Question? Click Here! — https://forms.office.com/r/J8gGqJ4wHR
+- Still Have Questions? Click Here! (FAQ) — https://forms.office.com/pages/responsepage.aspx?id=1l-o1AGpUUS-aeumu6GqzEe3amSUlO1Euqwn_IZ_i8lUQUk1NjQyUTNOOTBaTU5EN0RBVlIwWTA0WC4u&route=shorturle85XCVQ/viewform
+- U.S. Department of State — http://www.travel.state.gov
+- The GRA Group — https://www.thegragroup.com
+- American Airlines — https://www.aa.com
+- United — https://www.united.com
+- Delta — https://www.delta.com
+- SRS@thegragroup.com
+- groupair.gra@altour.com
+- info@MayakobaGolf.com
+- Gran Coyote tee times — https://grancoyotegolf.com/
 
-- Have a question? Click Here! — https://forms.gle/EpeQ4nbPEisbVqeS8
-- Register Here\* — https://forms.office.com/Pages/ResponsePage.aspx?id=1l-o1AGpUUS-aeumu6GqzP7tBY70XlFKnZDx2PnevK1UMzJQT1dRTlZWQ05MVjJRM0Q2SVFPTkhPUy4u
-- U.S. Department of State passport information — http://www.travel.state.gov
-- Copyright 2024, The GRA Group — https://www.thegragroup.com
+Phone numbers printed on Additional Information (pharmacies, hospitals, emergency +52 984 122 4750, GRA 216-801-1112) are kept as text.
 
-The registration control on the clean snapshot is the green **Register Here\*** button. It links to that Microsoft Form. No archived capture contains the words “Late Registration”. The September 2024 capture showed the same button label with no destination.
+## Gaps
 
-## What was left out or could not be matched
-
-- **No scripts.** The snapshot loaded UIKit, `theme.js`, and a small email-cloak snippet. Those were not copied. The menu, dropdowns, sticky header, and mobile off-canvas are React and CSS.
-- **No iframes or embeds.** The homepage embedded two YouTube videos. They are not in this rebuild:
-  - `https://www.youtube.com/embed/0LS-WIgKbrs?start=16&end=125&loop=1&playlist=0LS-WIgKbrs`
-  - `https://www.youtube.com/embed/psZc1x1TQNI?loop=1&playlist=psZc1x1TQNI;start=8`
-- **No analytics, meta refresh, or redirects** were present in the clean HTML, and none were added.
-- **Stylesheet missing.** `/templates/yootheme/css/theme.9.css` was never archived. Layout and color are rebuilt in `src/styles/site.css` from the saved HTML. Button color `#4cb050`, padding, and 30px type come from the inline styles on the snapshot. Hero lines use the snapshot’s `hero-custom` treatment: Arial, uppercase, whitesmoke. A dark scrim sits on the hero photo so that light type stays readable; the original overlay, if any, was in the missing stylesheet.
-- **Logo files missing.** Header, hero, and footer logos (`rsr-header-logo-*`, `srs-logo-white-*`, `gra-logo-white-*`) and the favicon were never archived. They are text marks in `public/images/`, not the original artwork. The passport illustration is a stand-in for `passport-0097d964.png`.
-- **Three card photos missing** from `/templates/yootheme/cache/`: `include-air.jpeg`, `includes-maid.jpeg`, `includes-desk.jpeg`. Those cards keep the original sentences and show a placeholder.
-- **Photos that were saved** are the four images hotlinked in the snapshot, downloaded into `public/images/` (not hotlinked):
-  - Hero background, Booking.com image `426623749`
-  - Waterfall card, kimkim / Llanos de Cortez
-  - All-inclusive card, Marriott `LIRWI` golf photo
-  - Welcome-reception card, Marriott Westin Conchal photo
-- **Trip grid PDF missing:** `/images/SRSEast_CostaRica2025_TripGrid_Wk2-Draft11.pdf`. The button still says “View Trip Grid” and opens `/trip-grid`, which explains the gap.
-- **Subpage articles missing.** See the table above. The September 2024 menu did not yet include the Resort children or Passport items; those links are taken from the later, complete clean snapshot.
-- **No on-site form.** The captured homepage has no `<form>`. Questions and registration were external links, which are preserved. There was no Joomla form to stub. FAQ’s form, if it had one, was on a page the archive does not have.
-- **Homepage copy kept as written**, including the accommodations line “Wild Orchid in Montego Bay” and the COVID sentence “you are ultimately responsibility…”.
-- **Footer treated as sitewide.** On the only captured page the passport note, COVID notice, and copyright bar sit in the YOOtheme footer region, so every route shows them.
-- **Desktop menu breakpoint** is 1040px so the long labels fit. The original UIKit breakpoint was 960px.
-- A rendered pixel diff against the live Wayback replay was not done. Replaying the snapshot would request `/templates/...` from the live host through the page’s `<base href>`. Those assets were not archived, and the live host was not contacted.
+- **YouTube embeds omitted** (no iframes): `zGPUuVcJFjw` and `yc5mWhifsIc` on the homepage.
+- **Resort overview** has no clean archive, so it is a placeholder.
+- **One Around photo failed to download** (`vivalatravelista.com` Tulum beach). That slot says the photo was not recovered. The other Around images are local.
+- **Theme CSS was used only as a reference** (`theme.9.css`: header `#d8c8c8`, nav `#762124`, footer `#762123`, Roboto). Styles live in `src/styles/site.css`. UIKit and `theme.js` are not shipped.
+- **Fonts** Rubik and Roboto are vendored with `@fontsource` (not hotlinked).
+- **Images, logos, and the favicon** are in `public/`. The welcome-reception photo is the Squarespace file the page referenced through a Gmail image proxy; the proxy URL was not kept.
+- Homepage layout follows the inline styles on the live page (burgundy hero panel, leaf background, red Late Registration button, blush amenity card). It is not a pixel-perfect capture of every YOOtheme spacing quirk.

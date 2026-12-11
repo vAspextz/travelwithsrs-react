@@ -1,70 +1,60 @@
 import { Link } from "react-router-dom";
-import { LINKS } from "../data/links";
+import { LINKS } from "../data/site";
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <section className="section section-small">
+    <footer>
+      <section className="section section-tight">
         <div className="container">
           <hr className="divider" />
           <div className="passport-row">
-            <div className="passport-copy">
-              <p>
-                <strong>NOTE</strong>: U.S. citizens must present a <strong>valid passport book</strong> for
-                this trip. Allow up to eight weeks to obtain a new or renewed passport.{" "}
-                <strong>
-                  <em>
-                    Your passport MUST have at least six (6) months validity from the date you will be
-                    returning to the United States.
-                  </em>
-                </strong>{" "}
-                Please refer to The U.S. Department of State website for additional information on obtaining
-                a passport{" "}
-                <a href={LINKS.stateDepartment} target="_blank" rel="noreferrer">
-                  www.travel.state.gov
-                </a>
-                .
-              </p>
-            </div>
-            <img className="passport-art" src="/images/passport.svg" alt="" />
-          </div>
-
-          <h2 className="covid-title">Notice on COVID-19</h2>
-          <div className="covid-copy">
-            <p>
-              Please understand the contagious nature of COVID-19 and by entering the airplane to embark on
-              this trip you voluntarily assume the risk that you may be exposed to or infected by COVID-19
-              while traveling. Such exposure or infection may result in personal injury, illness, permanent
-              disability, and possible death. By embarking on this journey you voluntarily agree to assume
-              all of the foregoing risks and accept sole responsibility for any injury to yourself
-              (including, but not limited to, personal injury, disability, and death), illness, damage, loss,
-              claim, liability, or expense, of any kind.
+            <p className="lead">
+              <strong>NOTE</strong>: U.S. citizens must present a <strong>valid passport book</strong> for this
+              trip. Allow up to eight weeks to obtain a new or renewed passport.{" "}
+              <strong>
+                <em>
+                  Your passport MUST have at least six (6) months validity from the date you will be returning
+                  to the United States.
+                </em>
+              </strong>{" "}
+              Please refer to The U.S. Department of State website for additional information on obtaining a
+              passport{" "}
+              <a href={LINKS.stateDepartment} target="_blank" rel="noreferrer">
+                www.travel.state.gov
+              </a>
+              .
             </p>
+            <img src="/images/passport-0097d964-png.png" alt="" width="122" height="100" />
+          </div>
+          <div className="fine-print">
             <p>
-              As travel opens around the world, all destinations, airports, air carriers, hotels,
-              restaurants, transfer companies, car rental companies, shops and excursions have established
-              COVID-19 safety measures and precautions which may change from day to day. These safety
-              measures may include, but are not limited to: curfews, attraction closings and reduced hours,
-              size of group gatherings, social distancing requirements, health screenings, self-quarantine
-              requirements and COVID test results. By embarking on this trip, you agree that you are
-              ultimately responsibility for yourself and your traveling party to have all the necessary
-              provisions for travel (such as COVID test results, pre-travel questionnaires, etc.) Moreover,
-              you understand that you are responsible for the necessary documents (such as COVID test
-              results, pre-travel questionnaires, etc.) considering COVID-19, in order to travel to the above
-              stated destination.
+              I understand that travel involves inherent and unpredictable risks, including accidents, delays,
+              personal injury, illness, exposure to communicable diseases, disability, and, in rare
+              circumstances, death. By participating in this trip, I knowingly and voluntarily assume the
+              risks ordinarily associated with travel. I acknowledge that destinations, governmental
+              authorities, airlines, hotels, transportation providers, restaurants, attractions, and other
+              travel suppliers may establish or modify health, safety, security, entry, or operational
+              requirements at any time. These may include health screenings, testing or vaccination
+              requirements, travel authorizations, entry forms, quarantine requirements, curfews, closures,
+              reduced operating hours, or limitations on activities and gatherings. I accept responsibility
+              for ensuring that I and my traveling party are medically and legally able to travel and possess
+              all required passports, visas, identification, health documentation, entry forms, authorizations,
+              and other necessary travel documents. To the fullest extent permitted by law, I accept
+              responsibility for any injury, illness, loss, damage, claim, liability, or expense resulting
+              from the inherent risks of travel, my personal circumstances, or my failure to comply with
+              applicable travel requirements.
             </p>
           </div>
         </div>
       </section>
-
       <section className="footer-bar">
-        <div className="container footer-bar-grid">
-          <img src="/images/gra-mark.svg" alt="The GRA Group" />
+        <div className="container footer-grid">
+          <img src="/images/gra-logo-white-110x100-290e290e-png.png" alt="The GRA Group" width="110" height="100" />
           <p>
-            Copyright 2024 - <a href={LINKS.graGroup}>The GRA Group</a>
+            Copyright 2026 - <a href={LINKS.gra}>The GRA Group</a>
           </p>
           <Link to="/" aria-label="SRS Distribution Trip Site">
-            <img src="/images/srs-mark.svg" alt="" />
+            <img src="/images/srs-logo-white-46e81fde-png.png" alt="" width="140" height="100" />
           </Link>
         </div>
       </section>

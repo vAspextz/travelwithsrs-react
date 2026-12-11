@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { NAV } from "../data/links";
+import { NAV } from "../data/site";
 
-function ItemLink({ item, onNavigate, className }) {
+function ItemLink({ item, onNavigate }) {
   return (
     <NavLink
       to={item.to}
       end={item.to === "/"}
-      className={({ isActive }) =>
-        [className, isActive ? "is-active" : ""].filter(Boolean).join(" ")
-      }
+      className={({ isActive }) => (isActive ? "is-active" : undefined)}
       onClick={onNavigate}
     >
       {item.label}
@@ -40,56 +38,44 @@ export default function Header() {
   }, [open]);
 
   return (
-    <div className="site-top">
-      <div className="toolbar">
-        <div className="container container-expand">
-          <p>Travel Dates: February 10-15, 2025</p>
-        </div>
+    <header className="site-header">
+      <div className="container header-bar">
+        <NavLink to="/" className="logo" aria-label="Back to the homepage">
+          <img src="/images/rsr-header-logo-desktop-3e65ca85-png.png" alt="SRS Distribution Trip Site" />
+        </NavLink>
+
+        <nav className="desktop-nav" aria-label="Primary">
+          <ul className="menu">
+            {NAV.map((item) => (
+              <li key={item.to} className={item.children ? "has-sub" : undefined}>
+                <ItemLink item={item} />
+                {item.children ? (
+                  <ul className="dropdown">
+                    {item.children.map((child) => (
+                      <li key={child.to}>
+                        <ItemLink item={child} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-label={open ? "Close Menu" : "Open Menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="menu-toggle-icon" aria-hidden="true" />
+        </button>
       </div>
 
-      <header className="site-header">
-        <div className="container container-expand header-bar">
-          <NavLink to="/" className="logo" aria-label="Back to the homepage">
-            <img src="/images/srs-mark.svg" alt="SRS Distribution Trip Site" />
-          </NavLink>
-
-          <nav className="desktop-nav" aria-label="Primary">
-            <ul className="menu">
-              {NAV.map((item) => (
-                <li key={item.to} className={item.children ? "has-sub" : undefined}>
-                  <ItemLink item={item} />
-                  {item.children ? (
-                    <ul className="dropdown">
-                      {item.children.map((child) => (
-                        <li key={child.to}>
-                          <ItemLink item={child} />
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-label={open ? "Close Menu" : "Open Menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="menu-toggle-icon" aria-hidden="true" />
-          </button>
-        </div>
-      </header>
-
-      <div
-        className={open ? "offcanvas is-open" : "offcanvas"}
-        id="mobile-menu"
-        hidden={!open}
-      >
+      <div className={open ? "offcanvas is-open" : "offcanvas"} id="mobile-menu" hidden={!open}>
         <button type="button" className="offcanvas-backdrop" aria-label="Close Menu" onClick={() => setOpen(false)} />
         <div className="offcanvas-panel" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" className="offcanvas-close" aria-label="Close Menu" onClick={() => setOpen(false)}>
@@ -113,6 +99,6 @@ export default function Header() {
           </ul>
         </div>
       </div>
-    </div>
+    </header>
   );
 }
