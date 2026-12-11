@@ -24,7 +24,7 @@ The 2025 Wayback Costa Rica trip (Guanacaste, February 10–15, 2025, trip-grid 
 
 | Page | What was on the live response | Handling |
 | --- | --- | --- |
-| `/resort` | Injected spam page titled “TUKULTOTO…”, hidden blocks, and links to unrelated domains (gambling and Samsung-clone hosts). No Japanese text; the injection is Indonesian gambling spam plus a cloaked storefront. | No live content was used. Wayback has no capture of this URL. The route renders the site header and footer with a “Content pending” notice. |
+| `/resort` | Injected spam page titled “TUKULTOTO…”, hidden blocks, and links to unrelated domains (gambling and Samsung-clone hosts). No Japanese text; the injection is Indonesian gambling spam plus a cloaked storefront. | The live URL was not copied. The page is rebuilt from a saved clean srseast.com Resort HTML file (11 December 2026). Scripts were dropped. Ten photos are in `public/images/resort/`. |
 
 These Resort children were checked and did not contain spam, hidden blocks, or unrelated links. Their visible copy and photos are included:
 
@@ -38,7 +38,7 @@ These Resort children were checked and did not contain spam, hidden blocks, or u
 | Route | Menu label |
 | --- | --- |
 | `/` | Home |
-| `/resort` | Resort (pending; live page compromised) |
+| `/resort` | Resort |
 | `/resort/restaurants` | Restaurants |
 | `/resort/bar-lounges` | Bars and Lounges |
 | `/resort/spa` | SPA |
@@ -75,9 +75,9 @@ Phone numbers printed on Additional Information (pharmacies, hospitals, emergenc
 
 ## Gaps
 
-- **YouTube embeds omitted** (no iframes): `zGPUuVcJFjw` and `yc5mWhifsIc` on the homepage.
+- **Homepage videos** are the two YouTube embeds from the live homepage, in order, via `youtube-nocookie.com`: `zGPUuVcJFjw` then `yc5mWhifsIc`. They sit under the amenities card, before the getaway cards. No other third-party embeds are included.
 - **Resort overview** has no clean archive, so it is a placeholder.
-- **One Around photo failed to download** (`vivalatravelista.com` Tulum beach). That slot says the photo was not recovered. The other Around images are local.
+- **One Around photo is still missing.** The live Around page points at `https://vivalatravelista.com/wp-content/uploads/2020/04/Tulum_Beach_01-scaled-e1703793080848.jpg`. That URL returns 403/401 and Wayback has no capture of it. The slot still says the photo was not recovered. The other Around images are local.
 - **Theme CSS was used only as a reference** (`theme.9.css`: header `#d8c8c8`, nav `#762124`, footer `#762123`, Roboto). Styles live in `src/styles/site.css`. UIKit and `theme.js` are not shipped.
 - **Fonts** Rubik and Roboto are vendored with `@fontsource` (not hotlinked).
 - **Images, logos, and the favicon** are in `public/`. The welcome-reception photo is the Squarespace file the page referenced through a Gmail image proxy; the proxy URL was not kept.

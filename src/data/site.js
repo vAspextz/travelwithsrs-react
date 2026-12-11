@@ -17,24 +17,16 @@ export const LINKS = {
 
 export const NAV = [
   { label: "Home", to: "/" },
-  {
-    label: "Resort",
-    to: "/resort",
-    children: [
-      { label: "Restaurants", to: "/resort/restaurants" },
-      { label: "Bars and Lounges", to: "/resort/bar-lounges" },
-      { label: "SPA", to: "/resort/spa" },
-      { label: "GOLF", to: "/resort/golff" },
-    ],
-  },
+  { label: "Resort", to: "/resort" },
+  { label: "Restaurants", to: "/resort/restaurants" },
+  { label: "Bars and Lounges", to: "/resort/bar-lounges" },
+  { label: "SPA", to: "/resort/spa" },
+  { label: "GOLF", to: "/resort/golff" },
   { label: "Around", to: "/playa-del-carmen" },
   { label: "Excursion", to: "/optional-tours" },
   { label: "FAQ", to: "/faq" },
-  {
-    label: "Passport Requirements",
-    to: "/passport",
-    children: [{ label: "Additional Information", to: "/passport/add-info" }],
-  },
+  { label: "Passport Requirements", to: "/passport" },
+  { label: "Additional Information", to: "/passport/add-info" },
 ];
 
 export const TITLES = {
