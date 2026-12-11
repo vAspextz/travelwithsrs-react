@@ -14,6 +14,15 @@ const AMENITIES_RIGHT = [
   "Free Wi-Fi in all rooms and public areas",
 ];
 
+const VIDEOS = [
+  { id: "zGPUuVcJFjw", title: "YouTube video player" },
+  { id: "yc5mWhifsIc", title: "YouTube video player" },
+];
+
+function isYoutubeId(id) {
+  return /^[A-Za-z0-9_-]{11}$/.test(id);
+}
+
 const INCLUDES = [
   {
     image: "/images/sepdc-arrival-lobby-md-jpg.jpg",
@@ -102,6 +111,18 @@ export default function Home() {
             </ul>
           </div>
           <p className="amenities-note">*Please Note: This trip is intended for adults only*</p>
+        </div>
+        <div className="video-grid">
+          {VIDEOS.filter((video) => isYoutubeId(video.id)).map((video) => (
+            <div className="video-frame" key={video.id}>
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                title={video.title}
+                loading="lazy"
+                allowFullScreen
+              />
+            </div>
+          ))}
         </div>
       </section>
 
