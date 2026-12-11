@@ -24,7 +24,7 @@ The 2025 Wayback Costa Rica trip (Guanacaste, February 10–15, 2025, trip-grid 
 
 | Page | What was on the live response | Handling |
 | --- | --- | --- |
-| `/resort` | Injected spam page titled “TUKULTOTO…”, hidden blocks, and links to unrelated domains (gambling and Samsung-clone hosts). No Japanese text; the injection is Indonesian gambling spam plus a cloaked storefront. | No live content was used. Wayback has no capture of this URL. The route renders the site header and footer with a “Content pending” notice. |
+| `/resort` | Injected spam page titled “TUKULTOTO…”, hidden blocks, and links to unrelated domains (gambling and Samsung-clone hosts). No Japanese text; the injection is Indonesian gambling spam plus a cloaked storefront. | The live URL was not copied. The page is rebuilt from a saved clean srseast.com Resort HTML file (11 December 2026). Scripts were dropped. Ten photos are in `public/images/resort/`. |
 
 These Resort children were checked and did not contain spam, hidden blocks, or unrelated links. Their visible copy and photos are included:
 
@@ -38,7 +38,7 @@ These Resort children were checked and did not contain spam, hidden blocks, or u
 | Route | Menu label |
 | --- | --- |
 | `/` | Home |
-| `/resort` | Resort (pending; live page compromised) |
+| `/resort` | Resort |
 | `/resort/restaurants` | Restaurants |
 | `/resort/bar-lounges` | Bars and Lounges |
 | `/resort/spa` | SPA |

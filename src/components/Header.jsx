@@ -6,7 +6,7 @@ function ItemLink({ item, onNavigate }) {
   return (
     <NavLink
       to={item.to}
-      end={item.to === "/"}
+      end
       className={({ isActive }) => (isActive ? "is-active" : undefined)}
       onClick={onNavigate}
     >
